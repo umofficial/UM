@@ -2,771 +2,175 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UM | Clothing Brand</title>
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      background: #F5F0E6;
-      color: #514638;
-      font-family: Georgia, serif;
-    }
-
-    header {
-      height: 85px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 7%;
-      border-bottom: 1px solid #DED5C7;
-    }
-
-    .logo {
-      font-size: 42px;
-      color: #B5A17E;
-      letter-spacing: -4px;
-    }
-
-    nav {
-      display: flex;
-      gap: 28px;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: #514638;
-      font-size: 12px;
-      letter-spacing: 1px;
-    }
-
-    .hero {
-    min-height: 650px;
-    background:
-        linear-gradient(
-            rgba(35, 29, 22, 0.25),
-            rgba(35, 29, 22, 0.25)
-        ),
-        url("https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1800")
-        center 40% / cover;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    color: #FFFFFF;
-    text-align: center;
-    padding: 40px 20px;
-}
-
-.hero-label {
-    font-family: Arial, sans-serif;
-    font-size: 11px;
-    letter-spacing: 4px;
-    margin-bottom: 28px;
-}
-
-.hero h1 {
-    font-size: clamp(42px, 7vw, 78px);
-    font-weight: normal;
-    letter-spacing: 3px;
-    line-height: 1.15;
-}
-
-.hero-description {
-    font-family: Arial, sans-serif;
-    font-size: 11px;
-    letter-spacing: 4px;
-    margin-top: 25px;
-}
-
-.hero-button {
-    display: inline-block;
-    margin-top: 38px;
-    padding: 15px 32px;
-    border: 1px solid #FFFFFF;
-    color: #FFFFFF;
-    text-decoration: none;
-    font-family: Arial, sans-serif;
-    font-size: 10px;
-    letter-spacing: 2px;
-    transition: 0.3s;
-}
-
-.hero-button:hover {
-    background: #FFFFFF;
-    color: #514638;
-}
-
-    .collection {
-      padding: 85px 7%;
-      text-align: center;
-    }
-
-    .collection h2 {
-      font-size: 28px;
-      font-weight: normal;
-      margin-bottom: 12px;
-    }
-
-    .subtitle {
-      font-size: 10px;
-      letter-spacing: 3px;
-      color: #93836B;
-      margin-bottom: 40px;
-    }
-
-    .categories {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 22px;
-      text-align: left;
-    }
-
-    .category {
-      text-decoration: none;
-      color: #514638;
-    }
-
-    .category img {
-      width: 100%;
-      height: 430px;
-      object-fit: cover;
-      display: block;
-      transition: opacity 0.3s;
-    }
-
-    .category:hover img {
-      opacity: 0.82;
-    }
-
-    .category h3 {
-      font-size: 17px;
-      font-weight: normal;
-      margin-top: 18px;
-      letter-spacing: 2px;
-    }
-
-    .category p {
-      font-size: 11px;
-      color: #93836B;
-      margin-top: 8px;
-    }
-
-    .about {
-      padding: 75px 20px;
-      text-align: center;
-      background: #EAE2D5;
-    }
-
-    .about h2 {
-      color: #B5A17E;
-      font-size: 38px;
-      font-weight: normal;
-    }
-
-    .about p {
-      margin-top: 18px;
-      font-size: 12px;
-      line-height: 2;
-      color: #716451;
-    }
-
-    footer {
-      padding: 35px;
-      text-align: center;
-      font-size: 10px;
-      letter-spacing: 2px;
-      color: #93836B;
-    }
-
-    @media (max-width: 600px) {
-      header {
-    height: 90px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 7%;
-    background: #F5F0E6;
-    border-bottom: 1px solid #DED5C7;
-}
-
-.logo {
-    font-size: 38px;
-    color: #8F795A;
-    letter-spacing: -3px;
-    font-weight: normal;
-}
-
-nav {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-}
-
-nav a {
-    text-decoration: none;
-    color: #514638;
-    font-family: Arial, sans-serif;
-    font-size: 10px;
-    letter-spacing: 1.8px;
-    transition: color 0.3s;
-}
-
-nav a:hover {
-    color: #B5A17E;
-}
-
-      .hero {
-        min-height: 430px;
-      }
-
-      .collection {
-        padding: 60px 5%;
-      }
-
-      .categories {
-        grid-template-columns: 1fr;
-        gap: 35px;
-      }
-
-      .category img {
-        height: 390px;
-      }
-    }
-  </style>
-</head>
-
-<body>
-
-  
-<header>
-    <div class="logo">UM</div>
-
-    <nav>
-        <a href="#">HOME</a>
-        <a href="#classic-products">CLASSIC</a>
-        <a href="javascript:void(0)" onclick="openCart()">
-            BAG (<span id="cart-count">0</span>)
-        </a>
-        <a href="javascript:void(0)" onclick="showOrders()">
-            ORDERS
-        </a>
-        <a href="#y2k">Y2K</a>
-        <a href="#about">ABOUT</a>
-    </nav>
-</header>
-
-  <section class="hero">
-    <p class="hero-label">UM — THE ART OF EVERYDAY</p>
-
-    <h1>BEYOND<br>THE ORDINARY.</h1>
-
-    <p class="hero-description">
-        TIMELESS STYLE, REDEFINED.
-    </p>
-
-    <a href="#classic-products" class="hero-button">
-        EXPLORE COLLECTION
-    </a>
-</section>
-
-  <section class="editorial">
-    <p class="editorial-label">THE UM EDITORIAL</p>
-
-    <h2>
-        LESS, BUT<br>
-        BETTER.
-    </h2>
-
-    <p class="editorial-text">
-        We believe in timeless pieces,
-        thoughtful details and effortless style.
-    </p>
-
-    <div class="editorial-line"></div>
-
-    <p class="editorial-bottom">
-        DISCOVER THE UM PHILOSOPHY
-    </p>
-</section>
-
-  <section class="collection">
-    <h2>OUR COLLECTION</h2>
-    <p class="subtitle">EXPLORE THE WORLD OF UM</p>
-
-    <div class="categories">
-
-      <a href="#classic" class="category" id="classic">
-        <img
-          src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=900"
-          alt="Classic Casual Fashion">
-
-        <h3>CLASSIC CASUAL</h3>
-        <p>EFFORTLESS ELEGANCE</p>
-      </a>
-
-      <a href="#y2k" class="category" id="y2k">
-        <img
-          src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=900"
-          alt="Y2K Street Fashion">
-
-        <h3>Y2K STREET</h3>
-        <p>EXPRESS YOURSELF</p>
-      </a>
-
-    </div>
-  </section>
-
-  <section class="about" id="about">
-    <h2>UM</h2>
-    <p>
-      MORE THAN CLOTHING.<br>
-      A DIFFERENT WAY TO EXPRESS YOURSELF.
-    </p>
-  </section>
-
-  <footer>
-    © 2026 UM. ALL RIGHTS RESERVED.
-  </footer>
-<!-- CLASSIC CASUAL PRODUCTS -->
-<section id="classic-products">
-    <h2>CLASSIC CASUAL</h2>
-    <p>TIMELESS ESSENTIALS FOR EVERYDAY</p>
-
-    <div class="product-grid">
-
-        <div class="product" onclick="showProduct('CLASSIC KNIT', '49000', 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600')">
-    <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600">
-    <h3>CLASSIC KNIT</h3>
-    <p>₩49,000</p>
-</div>
-
-        <div class="product">
-            <img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=600">
-            <h3>DAILY SHIRT</h3>
-            <p>₩39,000</p>
-        </div>
-
-        <div class="product">
-            <img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=600">
-            <h3>TAILORED SLACKS</h3>
-            <p>₩45,000</p>
-        </div>
-
-        <div class="product">
-            <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600">
-            <h3>MODERN CARDIGAN</h3>
-            <p>₩55,000</p>
-        </div>
-
-    </div>
-</section>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HOME | UM</title>
 <style>
-#classic-products {
-    padding: 80px 7%;
-    text-align: center;
-    background: #F5F0E6;
-}
-
-#classic-products h2 {
-    font-size: 36px;
-    font-weight: normal;
-    margin-bottom: 12px;
-}
-
-#classic-products > p {
-    letter-spacing: 4px;
-    color: #81745F;
-    margin-bottom: 45px;
-    font-size: 12px;
-}
-
-.product-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 35px 20px;
-}
-
-.product img {
-    width: 100%;
-    height: 260px;
-    object-fit: cover;
-}
-
-.product h3 {
-    font-size: 16px;
-    font-weight: normal;
-    margin-top: 15px;
-}
-
-.product p {
-    margin-top: 8px;
-    color: #81745F;
-}
-
-@media (max-width: 600px) {
-    .product-grid {
-        grid-template-columns: 1fr;
-    }
-}
-  .editorial {
-    background: #F5F0E6;
-    padding: 120px 20px;
-    text-align: center;
-}
-
-.editorial-label {
-    font-family: Arial, sans-serif;
-    font-size: 10px;
-    letter-spacing: 4px;
-    color: #A69A85;
-    margin-bottom: 35px;
-}
-
-.editorial h2 {
-    font-family: Georgia, serif;
-    font-size: clamp(48px, 8vw, 85px);
-    font-weight: normal;
-    line-height: 1.1;
-    letter-spacing: -2px;
-    color: #514638;
-}
-
-.editorial-text {
-    max-width: 350px;
-    margin: 30px auto;
-    font-family: Arial, sans-serif;
-    font-size: 12px;
-    line-height: 2;
-    color: #81745F;
-}
-
-.editorial-line {
-    width: 45px;
-    height: 1px;
-    background: #B5A17E;
-    margin: 45px auto;
-}
-
-.editorial-bottom {
-    font-family: Arial, sans-serif;
-    font-size: 9px;
-    letter-spacing: 3px;
-    color: #81745F;
+:root{--bg:#F5F0E6;--soft:#EAE2D5;--ink:#514638;--muted:#81745F;--accent:#B5A17E;--line:#DED5C7}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:Georgia,serif}
+a{color:inherit}
+header{min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 7%;border-bottom:1px solid var(--line);background:var(--bg)}
+.logo{text-decoration:none;font-size:38px;letter-spacing:-3px;color:#8F795A;white-space:nowrap}
+nav{display:flex;align-items:center;gap:clamp(12px,2.2vw,30px);flex-wrap:wrap}
+nav a{font:10px Arial,sans-serif;letter-spacing:1.6px;text-decoration:none;color:var(--ink);white-space:nowrap}
+nav a:hover,.text-link:hover{color:var(--accent)}
+.hero{min-height:620px;background:linear-gradient(rgba(35,29,22,.28),rgba(35,29,22,.28)),url("https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1800") center 40%/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;text-align:center;padding:40px 20px}
+.hero-label,.eyebrow{font:10px Arial,sans-serif;letter-spacing:4px}
+.hero-label{margin-bottom:28px}
+.hero h1{font-size:clamp(42px,7vw,78px);font-weight:normal;letter-spacing:3px;line-height:1.15}
+.hero-description{font:11px Arial,sans-serif;letter-spacing:4px;margin-top:25px}
+.button,.hero-button{display:inline-block;padding:15px 28px;border:1px solid var(--accent);background:var(--accent);color:white;text-decoration:none;font:10px Arial,sans-serif;letter-spacing:2px;cursor:pointer}
+.hero-button{margin-top:38px;border-color:white;background:transparent}
+.hero-button:hover{background:white;color:var(--ink)}
+.editorial{padding:110px 20px;text-align:center}
+.editorial-label{font:10px Arial,sans-serif;letter-spacing:4px;color:#A69A85;margin-bottom:35px}
+.editorial h2{font-size:clamp(48px,8vw,85px);font-weight:normal;line-height:1.1;letter-spacing:-2px}
+.editorial-text{max-width:350px;margin:30px auto;font:12px/2 Arial,sans-serif;color:var(--muted)}
+.editorial-line{width:45px;height:1px;background:var(--accent);margin:45px auto}
+.editorial-bottom{font:9px Arial,sans-serif;letter-spacing:3px;color:var(--muted)}
+.section{padding:75px 7%}
+.section-heading{text-align:center;margin-bottom:42px}
+.section-heading h1,.section-heading h2{font-size:34px;font-weight:normal;margin-bottom:12px}
+.section-heading p{font:10px Arial,sans-serif;letter-spacing:3px;color:var(--muted)}
+.category-grid,.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
+.category{text-decoration:none}
+.category img{width:100%;height:420px;object-fit:cover;display:block}
+.category h3{font-size:17px;font-weight:normal;letter-spacing:2px;margin-top:17px}
+.category p,.muted{font:11px Arial,sans-serif;color:var(--muted);margin-top:8px}
+.product img{width:100%;height:320px;object-fit:cover;display:block}
+.product h3{font-size:15px;font-weight:normal;margin-top:14px}
+.product p{font:12px Arial,sans-serif;color:var(--muted);margin-top:7px}
+.product button{margin-top:12px;padding:10px 16px;background:transparent;border:1px solid var(--accent);color:var(--ink);font:10px Arial,sans-serif;letter-spacing:1px;cursor:pointer}
+.about-panel{background:var(--soft);padding:85px 20px;text-align:center}
+.about-panel h1{font-size:44px;font-weight:normal;color:var(--accent)}
+.about-panel p{font:12px/2 Arial,sans-serif;color:#716451;margin-top:18px}
+.page-intro{text-align:center;padding:70px 20px 35px}
+.page-intro h1{font-size:34px;font-weight:normal}
+.page-intro p{font:10px Arial,sans-serif;letter-spacing:3px;color:var(--muted);margin-top:12px}
+.cart-row,.order-card{padding:22px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:18px}
+.cart-actions{display:flex;align-items:center;gap:10px;margin-top:12px}
+.small-button{padding:7px 11px;background:transparent;border:1px solid var(--line);color:var(--ink);cursor:pointer}
+.summary{border-top:1px solid var(--accent);padding-top:25px;margin-top:30px}
+.summary h2{font-size:26px;font-weight:normal;margin:12px 0 22px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.secondary-button{padding:14px 22px;background:transparent;border:1px solid var(--muted);color:var(--ink);font:10px Arial,sans-serif;letter-spacing:1px;cursor:pointer}
+.form-field{display:block;width:100%;max-width:560px;padding:14px;margin-top:12px;border:1px solid var(--line);background:#fffdf9;font:13px Arial,sans-serif}
+footer{text-align:center;padding:35px 15px;font:10px Arial,sans-serif;letter-spacing:2px;color:#93836B}
+.empty-state{text-align:center;padding:55px 15px;color:var(--muted);line-height:2}
+@media(max-width:700px){
+ header{align-items:flex-start;flex-direction:column;padding:17px 5%;gap:14px}
+ nav{width:100%;gap:17px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+ nav a{font-size:9px}
+ .hero{min-height:460px}
+ .section{padding:55px 5%}
+ .category-grid,.product-grid{grid-template-columns:1fr}
+ .category img{height:390px}
+ .product img{height:360px}
+ .cart-row,.order-card{align-items:flex-start;flex-direction:column}
 }
 </style>
-  <div id="product-detail" style="display:none; padding:50px 7%; background:#F5F0E6; text-align:center;">
-    <button onclick="closeProduct()" style="background:none; border:none; cursor:pointer;">← BACK</button>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">UM</a>
+<nav>
+<a href="index.html">HOME</a>
+<a href="classic.html">CLASSIC</a>
+<a href="y2k.html">Y2K</a>
+<a href="bag.html">BAG (<span id="cart-count">0</span>)</a>
+<a href="orders.html">ORDERS</a>
+<a href="about.html">ABOUT</a>
+</nav>
+</header>
 
-    <img id="detail-image" src="" style="width:100%; max-width:450px; margin:30px auto; display:block;">
-
-    <h2 id="detail-name"></h2>
-    <p id="detail-price"></p>
-
-    <button onclick="addToCart()" style="padding:15px 35px; background:#81745F; color:white; border:none; cursor:pointer;">
-        ADD TO CART
-    </button>
+<section class="hero">
+<p class="hero-label">UM — THE ART OF EVERYDAY</p>
+<h1>BEYOND<br>THE ORDINARY.</h1>
+<p class="hero-description">TIMELESS STYLE, REDEFINED.</p>
+<a href="classic.html" class="hero-button">EXPLORE COLLECTION</a>
+</section>
+<section class="editorial">
+<p class="editorial-label">THE UM EDITORIAL</p>
+<h2>LESS, BUT<br>BETTER.</h2>
+<p class="editorial-text">We believe in timeless pieces,<br>thoughtful details and effortless style.</p>
+<div class="editorial-line"></div>
+<p class="editorial-bottom">DISCOVER THE UM PHILOSOPHY</p>
+</section>
+<section class="section">
+<div class="section-heading"><h2>OUR COLLECTION</h2><p>EXPLORE THE WORLD OF UM</p></div>
+<div class="category-grid">
+<a class="category" href="classic.html"><img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=900" alt="Classic Casual Fashion"><h3>CLASSIC CASUAL</h3><p>EFFORTLESS ELEGANCE</p></a>
+<a class="category" href="y2k.html"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=900" alt="Y2K Street Fashion"><h3>Y2K STREET</h3><p>EXPRESS YOURSELF</p></a>
 </div>
+</section>
+
+<footer>© 2026 UM. ALL RIGHTS RESERVED.</footer>
 
 <script>
-function showProduct(name, price, image) {
-    document.getElementById('product-detail').style.display = 'block';
-    document.getElementById('detail-name').textContent = name;
-    document.getElementById('detail-price').textContent =
-        '₩' + Number(price).toLocaleString('ko-KR');
-    document.getElementById('detail-image').src = image;
-
-    document.getElementById('product-detail').scrollIntoView({
-        behavior: 'smooth'
-    });
+const CART_KEY = 'um-cart';
+function readCart(){try{return JSON.parse(localStorage.getItem(CART_KEY)||'[]')}catch(e){return []}}
+function saveCart(cart){localStorage.setItem(CART_KEY,JSON.stringify(cart));updateCartCount()}
+function updateCartCount(){
+ const el=document.getElementById('cart-count'); if(!el)return;
+ el.textContent=readCart().reduce((n,item)=>n+item.quantity,0);
 }
-
-function closeProduct() {
-    document.getElementById('product-detail').style.display = 'none';
+function addToCart(name,price){
+ const cart=readCart(); const found=cart.find(item=>item.name===name);
+ if(found)found.quantity++; else cart.push({name,price:Number(price),quantity:1});
+ saveCart(cart); alert(name+' 상품을 장바구니에 담았습니다!');
 }
-
-let cart = [];
-
-function addToCart() {
-    const name = document.getElementById('detail-name').textContent;
-    const price = Number(
-        document.getElementById('detail-price').textContent.replace(/[₩,]/g, '')
-    );
-
-    const existing = cart.find(item => item.name === name);
-
-    if (existing) {
-        existing.quantity++;
-    } else {
-        cart.push({
-            name: name,
-            price: price,
-            quantity: 1
-        });
-    }
-
-    updateCart();
-    alert(name + ' 상품을 장바구니에 담았습니다!');
+function changeQuantity(index,amount){
+ const cart=readCart(); if(!cart[index])return;
+ cart[index].quantity+=amount; if(cart[index].quantity<=0)cart.splice(index,1);
+ saveCart(cart); renderCart();
 }
-
-function updateCart() {
-    const list = document.getElementById('cart-items');
-    const total = document.getElementById('cart-total');
-    const count = document.getElementById('cart-count');
-
-    list.innerHTML = '';
-
-    let sum = 0;
-    let quantitySum = 0;
-
-    cart.forEach((item, index) => {
-        sum += item.price * item.quantity;
-        quantitySum += item.quantity;
-
-        list.innerHTML += `
-            <div style="padding:15px; border-bottom:1px solid #ddd;">
-                <strong>${item.name}</strong>
-                <p>${item.price.toLocaleString('ko-KR')}원</p>
-                <button onclick="changeQuantity(${index}, -1)">－</button>
-                ${item.quantity}
-                <button onclick="changeQuantity(${index}, 1)">＋</button>
-                <button onclick="removeItem(${index})">삭제</button>
-            </div>
-        `;
-    });
-
-    total.textContent = sum.toLocaleString('ko-KR') + '원';
-    count.textContent = quantitySum;
+function removeItem(index){const cart=readCart();cart.splice(index,1);saveCart(cart);renderCart()}
+function clearCart(){if(!confirm('장바구니를 비우시겠습니까?'))return;saveCart([]);renderCart()}
+function renderCart(){
+ const list=document.getElementById('cart-items');if(!list)return;
+ const cart=readCart();let total=0;
+ if(cart.length===0){list.innerHTML='<div class="empty-state">장바구니가 비어 있습니다.</div>'}
+ else{list.innerHTML=cart.map((item,index)=>{total+=item.price*item.quantity;return `
+ <div class="cart-row"><div><strong>${item.name}</strong><p class="muted">${item.price.toLocaleString('ko-KR')}원</p>
+ <div class="cart-actions"><button class="small-button" onclick="changeQuantity(${index},-1)">－</button><span>${item.quantity}</span><button class="small-button" onclick="changeQuantity(${index},1)">＋</button><button class="small-button" onclick="removeItem(${index})">삭제</button></div></div>
+ <strong>${(item.price*item.quantity).toLocaleString('ko-KR')}원</strong></div>`}).join('')}
+ const totalEl=document.getElementById('cart-total');if(totalEl)totalEl.textContent=total.toLocaleString('ko-KR')+'원';
 }
-
-function changeQuantity(index, amount) {
-    cart[index].quantity += amount;
-
-    if (cart[index].quantity <= 0) {
-        cart.splice(index, 1);
-    }
-
-    updateCart();
+function prepareOrder(){
+ const cart=readCart();if(!cart.length){alert('장바구니가 비어 있습니다.');return}
+ location.href='order.html';
 }
-
-function removeItem(index) {
-    cart.splice(index, 1);
-    updateCart();
+function renderOrderTotal(){
+ const el=document.getElementById('order-total');if(!el)return;
+ const total=readCart().reduce((sum,item)=>sum+item.price*item.quantity,0);
+ el.textContent=total.toLocaleString('ko-KR')+'원';
 }
+function submitOrder(){
+ const cart=readCart();if(!cart.length){alert('장바구니가 비어 있습니다.');return}
+ const name=document.getElementById('customer-name').value.trim();
+ const phone=document.getElementById('customer-phone').value.trim();
+ const address=document.getElementById('customer-address').value.trim();
+ if(!name||!phone||!address){alert('주문자 정보를 모두 입력해 주세요.');return}
+ const orders=JSON.parse(localStorage.getItem('um-orders')||'[]');
+ orders.push({items:cart.map(item=>({...item})),total:cart.reduce((s,i)=>s+i.price*i.quantity,0),date:new Date().toLocaleString('ko-KR')});
+ localStorage.setItem('um-orders',JSON.stringify(orders));saveCart([]);
+ alert('테스트 주문이 이 브라우저에 저장되었습니다.');
+ location.href='orders.html';
+}
+function renderOrders(){
+ const list=document.getElementById('order-list');if(!list)return;
+ const orders=JSON.parse(localStorage.getItem('um-orders')||'[]');
+ if(!orders.length){list.innerHTML='<div class="empty-state">아직 주문 내역이 없습니다.</div>';return}
+ list.innerHTML=orders.map((order,index)=>`<div class="order-card"><div><h3>ORDER ${index+1}</h3><p class="muted">${order.date}</p>${order.items.map(item=>`<p class="muted">${item.name} × ${item.quantity}</p>`).join('')}<strong>${Number(order.total).toLocaleString('ko-KR')}원</strong></div><button class="secondary-button" onclick="cancelOrder(${index})">CANCEL ORDER</button></div>`).join('');
+}
+function cancelOrder(index){
+ if(!confirm('이 테스트 주문을 삭제하시겠습니까?'))return;
+ const orders=JSON.parse(localStorage.getItem('um-orders')||'[]');orders.splice(index,1);
+ localStorage.setItem('um-orders',JSON.stringify(orders));renderOrders();
+}
+document.addEventListener('DOMContentLoaded',()=>{updateCartCount();renderCart();renderOrderTotal();renderOrders()});
 </script>
-  <!-- SHOPPING CART -->
-<section id="shopping-cart" style="display:none; padding:60px 7%; background:#F5F0E6; min-height:500px;">
 
-    <h2 style="font-size:32px; font-weight:normal;">YOUR CART</h2>
-    <p style="color:#81745F;">YOUR SELECTED ITEMS</p>
-
-    <div id="cart-items" style="margin-top:35px;"></div>
-
-    <div style="margin-top:30px; border-top:1px solid #B5A17E; padding-top:25px;">
-        <h3>TOTAL</h3>
-        <h2 id="cart-total">0원</h2>
-      <button onclick="openOrder()" 
-style="padding:15px 35px; background:#B5A17E; color:white; border:none; margin-top:20px; cursor:pointer;">
-    PROCEED TO ORDER
-</button>
-        <button onclick="clearCart()" style="padding:12px 25px; background:#81745F; color:white; border:none;">
-            CLEAR CART
-        </button>
-    </div>
-
-    <button onclick="closeCart()" style="margin-top:25px; padding:12px 25px; background:none; border:1px solid #81745F; color:#514638;">
-        CONTINUE SHOPPING
-    </button>
-
-</section>
-  <script>
-  function openCart() {
-    document.getElementById('shopping-cart').style.display = 'block';
-    document.getElementById('shopping-cart').scrollIntoView({
-        behavior: 'smooth'
-    });
-    updateCart();
-}
-
-function closeCart() {
-    document.getElementById('shopping-cart').style.display = 'none';
-}
-
-function clearCart() {
-    cart = [];
-    updateCart();
-}
-    function openOrder() {
-    if (cart.length === 0) {
-        alert('장바구니가 비어 있습니다.');
-        return;
-    }
-
-    document.getElementById('shopping-cart').style.display = 'none';
-    document.getElementById('order-page').style.display = 'block';
-
-    let total = cart.reduce((sum, item) => {
-        return sum + item.price * item.quantity;
-    }, 0);
-
-    document.getElementById('order-total').textContent =
-        total.toLocaleString('ko-KR') + '원';
-
-    document.getElementById('order-page').scrollIntoView({
-        behavior: 'smooth'
-    });
-}
-
-function closeOrder() {
-    document.getElementById('order-page').style.display = 'none';
-    document.getElementById('shopping-cart').style.display = 'block';
-}
-
-function submitOrder() {
-    if (cart.length === 0) {
-        alert('장바구니가 비어 있습니다.');
-        return;
-    }
-
-    const order = {
-        items: cart.map(item => ({
-            name: item.name,
-            price: item.price,
-            quantity: item.quantity
-        })),
-        total: cart.reduce((sum, item) =>
-            sum + item.price * item.quantity, 0
-        ),
-        date: new Date().toLocaleString('ko-KR')
-    };
-
-    let orders = JSON.parse(
-        localStorage.getItem('um-orders') || '[]'
-    );
-
-    orders.push(order);
-
-    localStorage.setItem('um-orders', JSON.stringify(orders));
-
-    alert('주문 내역이 이 브라우저에 저장되었습니다!');
-
-    cart = [];
-    updateCart();
-}
-    function showOrders() {
-    document.getElementById('order-history').style.display = 'block';
-    document.getElementById('shopping-cart').style.display = 'none';
-    document.getElementById('order-page').style.display = 'none';
-
-    const orders = JSON.parse(
-        localStorage.getItem('um-orders') || '[]'
-    );
-
-    const list = document.getElementById('order-list');
-    list.innerHTML = '';
-
-    if (orders.length === 0) {
-        list.innerHTML = '<p>아직 주문 내역이 없습니다.</p>';
-        return;
-    }
-
-    orders.forEach((order, index) => {
-    list.innerHTML += `
-        <div style="padding:20px; border-bottom:1px solid #DED5C7;">
-            <h3>ORDER ${index + 1}</h3>
-            <p>${order.date}</p>
-            ${order.items.map(item =>
-                `<p>${item.name} × ${item.quantity}</p>`
-            ).join('')}
-            <strong>${order.total.toLocaleString('ko-KR')}원</strong>
-
-            <br>
-
-            <button onclick="cancelOrder(${index})"
-            style="margin-top:15px; padding:10px 20px; background:none; border:1px solid #81745F;">
-                CANCEL ORDER
-            </button>
-        </div>
-    `;
-});
-    }
-      function cancelOrder(index) {
-    const confirmCancel = confirm('정말 이 주문을 취소하시겠습니까?');
-
-    if (!confirmCancel) {
-        return;
-    }
-
-    let orders = JSON.parse(
-        localStorage.getItem('um-orders') || '[]'
-    );
-
-    orders.splice(index, 1);
-
-    localStorage.setItem('um-orders', JSON.stringify(orders));
-
-    alert('주문이 취소되었습니다.');
-
-    showOrders();
-}
-
-function closeOrders() {
-    document.getElementById('order-history').style.display = 'none';
-}
-  </script>
-  <!-- ORDER PAGE -->
-<section id="order-page" style="display:none; padding:60px 7%; background:#F5F0E6; min-height:600px;">
-    <h2 style="font-size:32px; font-weight:normal;">ORDER</h2>
-    <p style="color:#81745F; margin-top:10px;">YOUR ORDER INFORMATION</p>
-
-    <div style="margin-top:35px;">
-        <h3>주문자 정보</h3>
-
-        <input id="customer-name" placeholder="이름"
-        style="display:block; width:100%; padding:14px; margin-top:15px;">
-
-        <input id="customer-phone" placeholder="연락처"
-        style="display:block; width:100%; padding:14px; margin-top:12px;">
-
-        <input id="customer-address" placeholder="배송 주소"
-        style="display:block; width:100%; padding:14px; margin-top:12px;">
-    </div>
-
-    <div style="margin-top:35px;">
-        <h3>결제 방법</h3>
-        <p style="margin-top:15px;">계좌이체</p>
-        <p style="margin-top:8px;">주문 완료 후 계좌 정보를 안내합니다.</p>
-    </div>
-
-    <h2 id="order-total" style="margin-top:35px;">0원</h2>
-
-    <button onclick="submitOrder()"
-    style="padding:15px 35px; margin-top:20px; background:#81745F; color:white; border:none;">
-        PLACE ORDER
-    </button>
-
-    <button onclick="closeOrder()"
-    style="padding:15px 25px; margin-top:20px; background:none; border:1px solid #81745F;">
-        BACK
-    </button>
-</section>
-  <!-- ORDER HISTORY -->
-<section id="order-history" style="display:none; padding:60px 7%; background:#F5F0E6; min-height:500px;">
-    <h2 style="font-size:32px; font-weight:normal;">ORDER HISTORY</h2>
-    <div id="order-list" style="margin-top:30px;"></div>
-
-    <button onclick="closeOrders()" style="margin-top:30px; padding:12px 25px;">
-        BACK
-    </button>
-</section>
 </body>
 </html>
