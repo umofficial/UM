@@ -200,7 +200,7 @@ function submitOrder(){
  const orders=JSON.parse(localStorage.getItem('um-orders')||'[]');
  orders.push({items:cart.map(item=>({...item})),total:cart.reduce((s,i)=>s+i.price*i.quantity,0),date:new Date().toLocaleString('ko-KR')});
  localStorage.setItem('um-orders',JSON.stringify(orders));saveCart([]);
- alert('테스트 주문이 이 브라우저에 저장되었습니다.');
+ alert('주문이 이 브라우저에 저장되었습니다.');
  location.href='orders.html';
 }
 function renderOrders(){
@@ -210,7 +210,7 @@ function renderOrders(){
  list.innerHTML=orders.map((order,index)=>`<div class="order-card"><div><h3>ORDER ${index+1}</h3><p class="muted">${order.date}</p>${order.items.map(item=>`<p class="muted">${item.name} × ${item.quantity}</p>`).join('')}<strong>${Number(order.total).toLocaleString('ko-KR')}원</strong></div><button class="secondary-button" onclick="cancelOrder(${index})">CANCEL ORDER</button></div>`).join('');
 }
 function cancelOrder(index){
- if(!confirm('이 테스트 주문을 삭제하시겠습니까?'))return;
+ if(!confirm('이 주문을 삭제하시겠습니까?'))return;
  const orders=JSON.parse(localStorage.getItem('um-orders')||'[]');orders.splice(index,1);
  localStorage.setItem('um-orders',JSON.stringify(orders));renderOrders();
 }
