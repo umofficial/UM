@@ -205,6 +205,9 @@
     <nav>
       <a href="#">HOME</a>
       <a href="#classic-products">CLASSIC</a>
+      <a href="javascript:void(0)" onclick="openCart()">
+    BAG (<span id="cart-count">0</span>)
+</a>
       <a href="#y2k">Y2K</a>
       <a href="#about">ABOUT</a>
     </nav>
@@ -366,9 +369,112 @@ function closeProduct() {
     document.getElementById('product-detail').style.display = 'none';
 }
 
+let cart = [];
+
 function addToCart() {
-    alert('장바구니 기능은 다음 단계에서 추가할 예정입니다.');
+    const name = document.getElementById('detail-name').textContent;
+    const price = Number(
+        document.getElementById('detail-price').textContent.replace(/[₩,]/g, '')
+    );
+
+    const existing = cart.find(item => item.name === name);
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({
+            name: name,
+            price: price,
+            quantity: 1
+        });
+    }
+
+    updateCart();
+    alert(name + ' 상품을 장바구니에 담았습니다!');
+}
+
+function updateCart() {
+    const list = document.getElementById('cart-items');
+    const total = document.getElementById('cart-total');
+    const count = document.getElementById('cart-count');
+
+    list.innerHTML = '';
+
+    let sum = 0;
+    let quantitySum = 0;
+
+    cart.forEach((item, index) => {
+        sum += item.price * item.quantity;
+        quantitySum += item.quantity;
+
+        list.innerHTML += `
+            <div style="padding:15px; border-bottom:1px solid #ddd;">
+                <strong>${item.name}</strong>
+                <p>${item.price.toLocaleString('ko-KR')}원</p>
+                <button onclick="changeQuantity(${index}, -1)">－</button>
+                ${item.quantity}
+                <button onclick="changeQuantity(${index}, 1)">＋</button>
+                <button onclick="removeItem(${index})">삭제</button>
+            </div>
+        `;
+    });
+
+    total.textContent = sum.toLocaleString('ko-KR') + '원';
+    count.textContent = quantitySum;
+}
+
+function changeQuantity(index, amount) {
+    cart[index].quantity += amount;
+
+    if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    updateCart();
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    updateCart();
+}
 }
 </script>
+  <!-- SHOPPING CART -->
+<section id="shopping-cart" style="display:none; padding:60px 7%; background:#F5F0E6; min-height:500px;">
+
+    <h2 style="font-size:32px; font-weight:normal;">YOUR CART</h2>
+    <p style="color:#81745F;">YOUR SELECTED ITEMS</p>
+
+    <div id="cart-items" style="margin-top:35px;"></div>
+
+    <div style="margin-top:30px; border-top:1px solid #B5A17E; padding-top:25px;">
+        <h3>TOTAL</h3>
+        <h2 id="cart-total">0원</h2>
+        <button onclick="clearCart()" style="padding:12px 25px; background:#81745F; color:white; border:none;">
+            CLEAR CART
+        </button>
+    </div>
+
+    <button onclick="closeCart()" style="margin-top:25px; padding:12px 25px; background:none; border:1px solid #81745F; color:#514638;">
+        CONTINUE SHOPPING
+    </button>
+
+</section>
+  function openCart() {
+    document.getElementById('shopping-cart').style.display = 'block';
+    document.getElementById('shopping-cart').scrollIntoView({
+        behavior: 'smooth'
+    });
+    updateCart();
+}
+
+function closeCart() {
+    document.getElementById('shopping-cart').style.display = 'none';
+}
+
+function clearCart() {
+    cart = [];
+    updateCart();
+}
 </body>
 </html>
