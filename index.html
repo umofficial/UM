@@ -449,6 +449,10 @@ function removeItem(index) {
     <div style="margin-top:30px; border-top:1px solid #B5A17E; padding-top:25px;">
         <h3>TOTAL</h3>
         <h2 id="cart-total">0원</h2>
+      <button onclick="openOrder()" 
+style="padding:15px 35px; background:#B5A17E; color:white; border:none; margin-top:20px; cursor:pointer;">
+    PROCEED TO ORDER
+</button>
         <button onclick="clearCart()" style="padding:12px 25px; background:#81745F; color:white; border:none;">
             CLEAR CART
         </button>
@@ -476,6 +480,80 @@ function clearCart() {
     cart = [];
     updateCart();
 }
+    function openOrder() {
+    if (cart.length === 0) {
+        alert('장바구니가 비어 있습니다.');
+        return;
+    }
+
+    document.getElementById('shopping-cart').style.display = 'none';
+    document.getElementById('order-page').style.display = 'block';
+
+    let total = cart.reduce((sum, item) => {
+        return sum + item.price * item.quantity;
+    }, 0);
+
+    document.getElementById('order-total').textContent =
+        total.toLocaleString('ko-KR') + '원';
+
+    document.getElementById('order-page').scrollIntoView({
+        behavior: 'smooth'
+    });
+}
+
+function closeOrder() {
+    document.getElementById('order-page').style.display = 'none';
+    document.getElementById('shopping-cart').style.display = 'block';
+}
+
+function submitOrder() {
+    const name = document.getElementById('customer-name').value;
+    const phone = document.getElementById('customer-phone').value;
+    const address = document.getElementById('customer-address').value;
+
+    if (!name || !phone || !address) {
+        alert('모든 정보를 입력해 주세요.');
+        return;
+    }
+
+    alert('주문서 화면 테스트가 완료되었습니다!');
+}
   </script>
+  <!-- ORDER PAGE -->
+<section id="order-page" style="display:none; padding:60px 7%; background:#F5F0E6; min-height:600px;">
+    <h2 style="font-size:32px; font-weight:normal;">ORDER</h2>
+    <p style="color:#81745F; margin-top:10px;">YOUR ORDER INFORMATION</p>
+
+    <div style="margin-top:35px;">
+        <h3>주문자 정보</h3>
+
+        <input id="customer-name" placeholder="이름"
+        style="display:block; width:100%; padding:14px; margin-top:15px;">
+
+        <input id="customer-phone" placeholder="연락처"
+        style="display:block; width:100%; padding:14px; margin-top:12px;">
+
+        <input id="customer-address" placeholder="배송 주소"
+        style="display:block; width:100%; padding:14px; margin-top:12px;">
+    </div>
+
+    <div style="margin-top:35px;">
+        <h3>결제 방법</h3>
+        <p style="margin-top:15px;">계좌이체</p>
+        <p style="margin-top:8px;">주문 완료 후 계좌 정보를 안내합니다.</p>
+    </div>
+
+    <h2 id="order-total" style="margin-top:35px;">0원</h2>
+
+    <button onclick="submitOrder()"
+    style="padding:15px 35px; margin-top:20px; background:#81745F; color:white; border:none;">
+        PLACE ORDER
+    </button>
+
+    <button onclick="closeOrder()"
+    style="padding:15px 25px; margin-top:20px; background:none; border:1px solid #81745F;">
+        BACK
+    </button>
+</section>
 </body>
 </html>
