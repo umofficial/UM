@@ -558,17 +558,42 @@ function submitOrder() {
     }
 
     orders.forEach((order, index) => {
-        list.innerHTML += `
-            <div style="padding:20px; border-bottom:1px solid #DED5C7;">
-                <h3>ORDER ${index + 1}</h3>
-                <p>${order.date}</p>
-                ${order.items.map(item =>
-                    `<p>${item.name} × ${item.quantity}</p>`
-                ).join('')}
-                <strong>${order.total.toLocaleString('ko-KR')}원</strong>
-            </div>
-        `;
-    });
+    list.innerHTML += `
+        <div style="padding:20px; border-bottom:1px solid #DED5C7;">
+            <h3>ORDER ${index + 1}</h3>
+            <p>${order.date}</p>
+            ${order.items.map(item =>
+                `<p>${item.name} × ${item.quantity}</p>`
+            ).join('')}
+            <strong>${order.total.toLocaleString('ko-KR')}원</strong>
+
+            <br>
+
+            <button onclick="cancelOrder(${index})"
+            style="margin-top:15px; padding:10px 20px; background:none; border:1px solid #81745F;">
+                CANCEL ORDER
+            </button>
+        </div>
+    `;
+});
+      function cancelOrder(index) {
+    const confirmCancel = confirm('정말 이 주문을 취소하시겠습니까?');
+
+    if (!confirmCancel) {
+        return;
+    }
+
+    let orders = JSON.parse(
+        localStorage.getItem('um-orders') || '[]'
+    );
+
+    orders.splice(index, 1);
+
+    localStorage.setItem('um-orders', JSON.stringify(orders));
+
+    alert('주문이 취소되었습니다.');
+
+    showOrders();
 }
 
 function closeOrders() {
