@@ -208,6 +208,9 @@
       <a href="javascript:void(0)" onclick="openCart()">
     BAG (<span id="cart-count">0</span>)
 </a>
+      <a href="javascript:void(0)" onclick="showOrders()">
+    ORDERS
+</a>
       <a href="#y2k">Y2K</a>
       <a href="#about">ABOUT</a>
     </nav>
@@ -507,16 +510,69 @@ function closeOrder() {
 }
 
 function submitOrder() {
-    const name = document.getElementById('customer-name').value;
-    const phone = document.getElementById('customer-phone').value;
-    const address = document.getElementById('customer-address').value;
-
-    if (!name || !phone || !address) {
-        alert('모든 정보를 입력해 주세요.');
+    if (cart.length === 0) {
+        alert('장바구니가 비어 있습니다.');
         return;
     }
 
-    alert('주문서 화면 테스트가 완료되었습니다!');
+    const order = {
+        items: cart.map(item => ({
+            name: item.name,
+            price: item.price,
+            quantity: item.quantity
+        })),
+        total: cart.reduce((sum, item) =>
+            sum + item.price * item.quantity, 0
+        ),
+        date: new Date().toLocaleString('ko-KR')
+    };
+
+    let orders = JSON.parse(
+        localStorage.getItem('um-orders') || '[]'
+    );
+
+    orders.push(order);
+
+    localStorage.setItem('um-orders', JSON.stringify(orders));
+
+    alert('주문 내역이 이 브라우저에 저장되었습니다!');
+
+    cart = [];
+    updateCart();
+}
+    function showOrders() {
+    document.getElementById('order-history').style.display = 'block';
+    document.getElementById('shopping-cart').style.display = 'none';
+    document.getElementById('order-page').style.display = 'none';
+
+    const orders = JSON.parse(
+        localStorage.getItem('um-orders') || '[]'
+    );
+
+    const list = document.getElementById('order-list');
+    list.innerHTML = '';
+
+    if (orders.length === 0) {
+        list.innerHTML = '<p>아직 주문 내역이 없습니다.</p>';
+        return;
+    }
+
+    orders.forEach((order, index) => {
+        list.innerHTML += `
+            <div style="padding:20px; border-bottom:1px solid #DED5C7;">
+                <h3>ORDER ${index + 1}</h3>
+                <p>${order.date}</p>
+                ${order.items.map(item =>
+                    `<p>${item.name} × ${item.quantity}</p>`
+                ).join('')}
+                <strong>${order.total.toLocaleString('ko-KR')}원</strong>
+            </div>
+        `;
+    });
+}
+
+function closeOrders() {
+    document.getElementById('order-history').style.display = 'none';
 }
   </script>
   <!-- ORDER PAGE -->
@@ -552,6 +608,15 @@ function submitOrder() {
 
     <button onclick="closeOrder()"
     style="padding:15px 25px; margin-top:20px; background:none; border:1px solid #81745F;">
+        BACK
+    </button>
+</section>
+  <!-- ORDER HISTORY -->
+<section id="order-history" style="display:none; padding:60px 7%; background:#F5F0E6; min-height:500px;">
+    <h2 style="font-size:32px; font-weight:normal;">ORDER HISTORY</h2>
+    <div id="order-list" style="margin-top:30px;"></div>
+
+    <button onclick="closeOrders()" style="margin-top:30px; padding:12px 25px;">
         BACK
     </button>
 </section>
