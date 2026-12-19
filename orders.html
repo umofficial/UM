@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -7,9 +8,9 @@
 <style>
 :root{--bg:#F5F0E6;--soft:#EAE2D5;--ink:#514638;--muted:#81745F;--accent:#B5A17E;--line:#DED5C7}
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:Georgia,serif}
+body{background:var(--bg);color:var(--ink);font-family:Georgia,serif;padding-top:65px}
 a{color:inherit}
-header{min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 7%;border-bottom:1px solid var(--line);background:var(--bg)}
+header{position:fixed;top:0;left:0;width:100%;min-height:65px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:10px 7%;border-bottom:1px solid var(--line);background:var(--bg);z-index:1000}
 .logo{text-decoration:none;font-size:38px;letter-spacing:-3px;color:#8F795A;white-space:nowrap}
 nav{display:flex;align-items:center;gap:clamp(12px,2.2vw,30px);flex-wrap:wrap}
 nav a{font:10px Arial,sans-serif;letter-spacing:1.6px;text-decoration:none;color:var(--ink);white-space:nowrap}
@@ -58,7 +59,7 @@ nav a:hover,.text-link:hover{color:var(--accent)}
 footer{text-align:center;padding:35px 15px;font:10px Arial,sans-serif;letter-spacing:2px;color:#93836B}
 .empty-state{text-align:center;padding:55px 15px;color:var(--muted);line-height:2}
 @media(max-width:700px){
- header{align-items:flex-start;flex-direction:column;padding:17px 5%;gap:14px}
+ header{align-items:flex-start;flex-direction:column;padding:7px 5%;gap:6px}
  nav{width:100%;gap:17px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
  nav a{font-size:9px}
  .hero{min-height:460px}
