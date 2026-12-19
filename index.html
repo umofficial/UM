@@ -336,5 +336,39 @@
     }
 }
 </style>
+  <div id="product-detail" style="display:none; padding:50px 7%; background:#F5F0E6; text-align:center;">
+    <button onclick="closeProduct()" style="background:none; border:none; cursor:pointer;">← BACK</button>
+
+    <img id="detail-image" src="" style="width:100%; max-width:450px; margin:30px auto; display:block;">
+
+    <h2 id="detail-name"></h2>
+    <p id="detail-price"></p>
+
+    <button onclick="addToCart()" style="padding:15px 35px; background:#81745F; color:white; border:none; cursor:pointer;">
+        ADD TO CART
+    </button>
+</div>
+
+<script>
+function showProduct(name, price, image) {
+    document.getElementById('product-detail').style.display = 'block';
+    document.getElementById('detail-name').textContent = name;
+    document.getElementById('detail-price').textContent =
+        '₩' + Number(price).toLocaleString('ko-KR');
+    document.getElementById('detail-image').src = image;
+
+    document.getElementById('product-detail').scrollIntoView({
+        behavior: 'smooth'
+    });
+}
+
+function closeProduct() {
+    document.getElementById('product-detail').style.display = 'none';
+}
+
+function addToCart() {
+    alert('장바구니 기능은 다음 단계에서 추가할 예정입니다.');
+}
+</script>
 </body>
 </html>
