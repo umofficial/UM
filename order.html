@@ -28,6 +28,9 @@ nav a:hover{color:var(--accent)}
 .button:disabled{opacity:.6;cursor:not-allowed}
 .secondary-button{background:transparent;border-color:var(--muted);color:var(--ink)}
 .form-field{display:block;width:100%;max-width:560px;padding:14px;margin-top:12px;border:1px solid var(--line);background:#fffdf9;font:13px Arial,sans-serif}
+.address-row{display:flex;gap:10px;max-width:560px;margin-top:12px}
+.address-row .form-field{margin-top:0;flex:1;min-width:0}
+.address-row button{white-space:nowrap}
 footer{text-align:center;padding:35px 15px;font:10px Arial,sans-serif;letter-spacing:2px;color:#93836B}
 .bank-card{background:#EAE2D5;padding:30px;margin-top:25px}
 .bank-card h2{font-size:27px;font-weight:normal;margin-bottom:20px}
@@ -45,6 +48,8 @@ footer{text-align:center;padding:35px 15px;font:10px Arial,sans-serif;letter-spa
  nav a{font-size:9px}
  .section{padding:55px 5%}
  .scroll-buttons{left:12px;bottom:15px}
+ .address-row{gap:7px}
+ .address-row button{padding:12px 13px;font-size:9px}
 }
 html{scroll-behavior:smooth}
 </style>
@@ -69,7 +74,6 @@ html{scroll-behavior:smooth}
 <p>YOUR ORDER INFORMATION</p>
 </section>
 
-<!-- 주문자 정보 입력 -->
 <section class="section" id="order-form-section"
 style="padding-top:15px;max-width:760px;margin:auto">
 
@@ -82,8 +86,16 @@ placeholder="이름" autocomplete="name">
 <input class="form-field" id="customer-phone"
 placeholder="연락처" autocomplete="tel">
 
+<div class="address-row">
 <input class="form-field" id="customer-address"
-placeholder="배송 주소" autocomplete="street-address">
+placeholder="도로명주소" autocomplete="street-address" readonly>
+
+<button type="button" class="secondary-button"
+onclick="openAddressSearch()">주소 검색</button>
+</div>
+
+<input class="form-field" id="customer-detail-address"
+placeholder="상세 주소 (동·호수 등)" autocomplete="address-line2">
 
 <div class="summary">
 <h3>결제 방법</h3>
@@ -98,15 +110,11 @@ style="text-decoration:none">BACK TO BAG</a>
 </div>
 </section>
 
-<!-- 주문 완료 후 표시되는 계좌 안내 -->
 <section class="section" id="bank-info"
 style="max-width:760px;margin:auto;padding-top:25px">
 
 <div class="bank-card">
-<p style="font:10px Arial,sans-serif;letter-spacing:3px">
-UM ORDER
-</p>
-
+<p style="font:10px Arial,sans-serif;letter-spacing:3px">UM ORDER</p>
 <h2>ORDER COMPLETED</h2>
 <p class="muted">주문이 정상적으로 접수되었습니다.</p>
 
@@ -128,7 +136,6 @@ UM ORDER
 </p>
 </div>
 </div>
-
 </section>
 
 <footer>© 2026 UM. ALL RIGHTS RESERVED.</footer>
@@ -150,6 +157,7 @@ UM ORDER
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
 
 <script>
 const CART_KEY = 'um-cart';
@@ -158,13 +166,29 @@ const EMAILJS_SERVICE_ID = 'service_rie81t9';
 const EMAILJS_TEMPLATE_ID = 'template_dngh55i';
 const EMAILJS_PUBLIC_KEY = 'zYr7oVQexK9F6A_FP';
 
-// 아래 두 값을 실제 계좌 정보로 수정하세요.
+// 실제 계좌정보는 이 두 곳에 직접 입력
 const BANK_ACCOUNT = '1908-5496-5583';
 const BANK_HOLDER = '엄준서';
 
 emailjs.init({
   publicKey: EMAILJS_PUBLIC_KEY
 });
+
+// 주소 검색
+function openAddressSearch() {
+  if (typeof daum === 'undefined') {
+    alert('주소 검색 서비스를 불러오지 못했습니다. 페이지를 새로고침해 주세요.');
+    return;
+  }
+
+  new daum.Postcode({
+    oncomplete: function(data) {
+      const address = data.roadAddress || data.jibunAddress;
+      document.getElementById('customer-address').value = address;
+      document.getElementById('customer-detail-address').focus();
+    }
+  }).open();
+}
 
 function readCart() {
   try {
@@ -207,15 +231,16 @@ async function submitOrder() {
 
   const name = document.getElementById('customer-name').value.trim();
   const phone = document.getElementById('customer-phone').value.trim();
-  const address = document.getElementById('customer-address').value.trim();
+  const mainAddress = document.getElementById('customer-address').value.trim();
+  const detailAddress = document.getElementById('customer-detail-address').value.trim();
+  const address = mainAddress + (detailAddress ? ' ' + detailAddress : '');
 
-  if (!name || !phone || !address) {
-    alert('주문자 정보를 모두 입력해 주세요.');
+  if (!name || !phone || !mainAddress || !detailAddress) {
+    alert('이름, 연락처, 도로명주소, 상세주소를 모두 입력해 주세요.');
     return;
   }
 
   const button = document.querySelector('#order-form-section .button');
-
   if (button.disabled) return;
 
   button.disabled = true;
@@ -248,14 +273,12 @@ async function submitOrder() {
   };
 
   try {
-    // 1. 주문 알림 이메일 전송
     await emailjs.send(
       EMAILJS_SERVICE_ID,
       EMAILJS_TEMPLATE_ID,
       templateParams
     );
 
-    // 2. 주문 내역 저장
     const orders = JSON.parse(
       localStorage.getItem('um-orders') || '[]'
     );
@@ -272,16 +295,13 @@ async function submitOrder() {
 
     localStorage.setItem('um-orders', JSON.stringify(orders));
 
-    // 3. 장바구니 비우기
     saveCart([]);
 
-    // 4. 계좌 정보 표시
     document.getElementById('bank-account').textContent = BANK_ACCOUNT;
     document.getElementById('bank-holder').textContent = BANK_HOLDER;
     document.getElementById('bank-total').textContent =
       total.toLocaleString('ko-KR') + '원';
 
-    // 5. 주문 입력 화면 숨기고 계좌 안내 표시
     document.getElementById('order-form-section').style.display = 'none';
     document.getElementById('bank-info').style.display = 'block';
 
@@ -321,3 +341,4 @@ function scrollToBottom() {
 
 </body>
 </html>
+
