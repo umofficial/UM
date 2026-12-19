@@ -189,21 +189,40 @@
 
     @media (max-width: 600px) {
       header {
-        padding: 0 5%;
-        height: 75px;
-      }
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    background: #F5F0E6;
+    border-bottom: 1px solid #DED5C7;
+}
 
-      .logo {
-        font-size: 35px;
-      }
+.logo {
+    font-size: 38px;
+    color: #8F795A;
+    letter-spacing: -3px;
+    font-weight: normal;
+}
 
-      nav {
-        gap: 12px;
-      }
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
 
-      nav a {
-        font-size: 9px;
-      }
+nav a {
+    text-decoration: none;
+    color: #514638;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #B5A17E;
+}
 
       .hero {
         min-height: 430px;
@@ -227,22 +246,23 @@
 
 <body>
 
-  <header>
+  
+<header>
     <div class="logo">UM</div>
 
     <nav>
-      <a href="#">HOME</a>
-      <a href="#classic-products">CLASSIC</a>
-      <a href="javascript:void(0)" onclick="openCart()">
-    BAG (<span id="cart-count">0</span>)
-</a>
-      <a href="javascript:void(0)" onclick="showOrders()">
-    ORDERS
-</a>
-      <a href="#y2k">Y2K</a>
-      <a href="#about">ABOUT</a>
+        <a href="#">HOME</a>
+        <a href="#classic-products">CLASSIC</a>
+        <a href="javascript:void(0)" onclick="openCart()">
+            BAG (<span id="cart-count">0</span>)
+        </a>
+        <a href="javascript:void(0)" onclick="showOrders()">
+            ORDERS
+        </a>
+        <a href="#y2k">Y2K</a>
+        <a href="#about">ABOUT</a>
     </nav>
-  </header>
+</header>
 
   <section class="hero">
     <p class="hero-label">UM — THE ART OF EVERYDAY</p>
