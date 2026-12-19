@@ -253,6 +253,88 @@
   <footer>
     © 2026 UM. ALL RIGHTS RESERVED.
   </footer>
+<!-- CLASSIC CASUAL PRODUCTS -->
+<section id="classic-products">
+    <h2>CLASSIC CASUAL</h2>
+    <p>TIMELESS ESSENTIALS FOR EVERYDAY</p>
 
+    <div class="product-grid">
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600">
+            <h3>CLASSIC KNIT</h3>
+            <p>₩49,000</p>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=600">
+            <h3>DAILY SHIRT</h3>
+            <p>₩39,000</p>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=600">
+            <h3>TAILORED SLACKS</h3>
+            <p>₩45,000</p>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600">
+            <h3>MODERN CARDIGAN</h3>
+            <p>₩55,000</p>
+        </div>
+
+    </div>
+</section>
+
+<style>
+#classic-products {
+    padding: 80px 7%;
+    text-align: center;
+    background: #F5F0E6;
+}
+
+#classic-products h2 {
+    font-size: 36px;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+#classic-products > p {
+    letter-spacing: 4px;
+    color: #81745F;
+    margin-bottom: 45px;
+    font-size: 12px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 35px 20px;
+}
+
+.product img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+.product h3 {
+    font-size: 16px;
+    font-weight: normal;
+    margin-top: 15px;
+}
+
+.product p {
+    margin-top: 8px;
+    color: #81745F;
+}
+
+@media (max-width: 600px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
 </body>
 </html>
