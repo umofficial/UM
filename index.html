@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UM | Clothing Brand</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #F5F0E6;
+      color: #514638;
+      font-family: Georgia, serif;
+    }
+
+    header {
+      height: 85px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7%;
+      border-bottom: 1px solid #DED5C7;
+    }
+
+    .logo {
+      font-size: 42px;
+      color: #B5A17E;
+      letter-spacing: -4px;
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #514638;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    .hero {
+      min-height: 570px;
+      background:
+        linear-gradient(
+          rgba(30,25,20,0.22),
+          rgba(30,25,20,0.22)
+        ),
+        url("https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600")
+        center/cover;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 7vw, 65px);
+      font-weight: normal;
+      letter-spacing: 5px;
+    }
+
+    .hero p {
+      margin-top: 20px;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 4px;
+    }
+
+    .collection {
+      padding: 85px 7%;
+      text-align: center;
+    }
+
+    .collection h2 {
+      font-size: 28px;
+      font-weight: normal;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: #93836B;
+      margin-bottom: 40px;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      text-align: left;
+    }
+
+    .category {
+      text-decoration: none;
+      color: #514638;
+    }
+
+    .category img {
+      width: 100%;
+      height: 430px;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.3s;
+    }
+
+    .category:hover img {
+      opacity: 0.82;
+    }
+
+    .category h3 {
+      font-size: 17px;
+      font-weight: normal;
+      margin-top: 18px;
+      letter-spacing: 2px;
+    }
+
+    .category p {
+      font-size: 11px;
+      color: #93836B;
+      margin-top: 8px;
+    }
+
+    .about {
+      padding: 75px 20px;
+      text-align: center;
+      background: #EAE2D5;
+    }
+
+    .about h2 {
+      color: #B5A17E;
+      font-size: 38px;
+      font-weight: normal;
+    }
+
+    .about p {
+      margin-top: 18px;
+      font-size: 12px;
+      line-height: 2;
+      color: #716451;
+    }
+
+    footer {
+      padding: 35px;
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #93836B;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 0 5%;
+        height: 75px;
+      }
+
+      .logo {
+        font-size: 35px;
+      }
+
+      nav {
+        gap: 12px;
+      }
+
+      nav a {
+        font-size: 9px;
+      }
+
+      .hero {
+        min-height: 430px;
+      }
+
+      .collection {
+        padding: 60px 5%;
+      }
+
+      .categories {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .category img {
+        height: 390px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">UM</div>
+
+    <nav>
+      <a href="#">HOME</a>
+      <a href="#classic">CLASSIC</a>
+      <a href="#y2k">Y2K</a>
+      <a href="#about">ABOUT</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>TIMELESS, YET DISTINCT.</h1>
+    <p>DISCOVER YOUR OWN STYLE</p>
+  </section>
+
+  <section class="collection">
+    <h2>OUR COLLECTION</h2>
+    <p class="subtitle">EXPLORE THE WORLD OF UM</p>
+
+    <div class="categories">
+
+      <a href="#classic" class="category" id="classic">
+        <img
+          src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=900"
+          alt="Classic Casual Fashion">
+
+        <h3>CLASSIC CASUAL</h3>
+        <p>EFFORTLESS ELEGANCE</p>
+      </a>
+
+      <a href="#y2k" class="category" id="y2k">
+        <img
+          src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=900"
+          alt="Y2K Street Fashion">
+
+        <h3>Y2K STREET</h3>
+        <p>EXPRESS YOURSELF</p>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <h2>UM</h2>
+    <p>
+      MORE THAN CLOTHING.<br>
+      A DIFFERENT WAY TO EXPRESS YOURSELF.
+    </p>
+  </section>
+
+  <footer>
+    © 2026 UM. ALL RIGHTS RESERVED.
+  </footer>
+
+</body>
+</html>
