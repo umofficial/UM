@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ORDER | UM</title>
+
 <style>
 :root{--bg:#F5F0E6;--soft:#EAE2D5;--ink:#514638;--muted:#81745F;--accent:#B5A17E;--line:#DED5C7}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -13,95 +15,43 @@ header{min-height:86px;display:flex;align-items:center;justify-content:space-bet
 .logo{text-decoration:none;font-size:38px;letter-spacing:-3px;color:#8F795A;white-space:nowrap}
 nav{display:flex;align-items:center;gap:clamp(12px,2.2vw,30px);flex-wrap:wrap}
 nav a{font:10px Arial,sans-serif;letter-spacing:1.6px;text-decoration:none;color:var(--ink);white-space:nowrap}
-nav a:hover,.text-link:hover{color:var(--accent)}
-.hero{min-height:620px;background:linear-gradient(rgba(35,29,22,.28),rgba(35,29,22,.28)),url("https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1800") center 40%/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;text-align:center;padding:40px 20px}
-.hero-label,.eyebrow{font:10px Arial,sans-serif;letter-spacing:4px}
-.hero-label{margin-bottom:28px}
-.hero h1{font-size:clamp(42px,7vw,78px);font-weight:normal;letter-spacing:3px;line-height:1.15}
-.hero-description{font:11px Arial,sans-serif;letter-spacing:4px;margin-top:25px}
-.button,.hero-button{display:inline-block;padding:15px 28px;border:1px solid var(--accent);background:var(--accent);color:white;text-decoration:none;font:10px Arial,sans-serif;letter-spacing:2px;cursor:pointer}
-.hero-button{margin-top:38px;border-color:white;background:transparent}
-.hero-button:hover{background:white;color:var(--ink)}
-.editorial{padding:110px 20px;text-align:center}
-.editorial-label{font:10px Arial,sans-serif;letter-spacing:4px;color:#A69A85;margin-bottom:35px}
-.editorial h2{font-size:clamp(48px,8vw,85px);font-weight:normal;line-height:1.1;letter-spacing:-2px}
-.editorial-text{max-width:350px;margin:30px auto;font:12px/2 Arial,sans-serif;color:var(--muted)}
-.editorial-line{width:45px;height:1px;background:var(--accent);margin:45px auto}
-.editorial-bottom{font:9px Arial,sans-serif;letter-spacing:3px;color:var(--muted)}
+nav a:hover{color:var(--accent)}
 .section{padding:75px 7%}
-.section-heading{text-align:center;margin-bottom:42px}
-.section-heading h1,.section-heading h2{font-size:34px;font-weight:normal;margin-bottom:12px}
-.section-heading p{font:10px Arial,sans-serif;letter-spacing:3px;color:var(--muted)}
-.category-grid,.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
-.category{text-decoration:none}
-.category img{width:100%;height:420px;object-fit:cover;display:block}
-.category h3{font-size:17px;font-weight:normal;letter-spacing:2px;margin-top:17px}
-.category p,.muted{font:11px Arial,sans-serif;color:var(--muted);margin-top:8px}
-.product img{width:100%;height:320px;object-fit:cover;display:block}
-.product h3{font-size:15px;font-weight:normal;margin-top:14px}
-.product p{font:12px Arial,sans-serif;color:var(--muted);margin-top:7px}
-.product button{margin-top:12px;padding:10px 16px;background:transparent;border:1px solid var(--accent);color:var(--ink);font:10px Arial,sans-serif;letter-spacing:1px;cursor:pointer}
-.about-panel{background:var(--soft);padding:85px 20px;text-align:center}
-.about-panel h1{font-size:44px;font-weight:normal;color:var(--accent)}
-.about-panel p{font:12px/2 Arial,sans-serif;color:#716451;margin-top:18px}
 .page-intro{text-align:center;padding:70px 20px 35px}
 .page-intro h1{font-size:34px;font-weight:normal}
 .page-intro p{font:10px Arial,sans-serif;letter-spacing:3px;color:var(--muted);margin-top:12px}
-.cart-row,.order-card{padding:22px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:18px}
-.cart-actions{display:flex;align-items:center;gap:10px;margin-top:12px}
-.small-button{padding:7px 11px;background:transparent;border:1px solid var(--line);color:var(--ink);cursor:pointer}
+.muted{font:11px Arial,sans-serif;color:var(--muted);margin-top:8px}
 .summary{border-top:1px solid var(--accent);padding-top:25px;margin-top:30px}
 .summary h2{font-size:26px;font-weight:normal;margin:12px 0 22px}
-.actions{display:flex;gap:12px;flex-wrap:wrap}
-.secondary-button{padding:14px 22px;background:transparent;border:1px solid var(--muted);color:var(--ink);font:10px Arial,sans-serif;letter-spacing:1px;cursor:pointer}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.button,.secondary-button{display:inline-block;padding:15px 28px;border:1px solid var(--accent);background:var(--accent);color:white;text-decoration:none;font:10px Arial,sans-serif;letter-spacing:2px;cursor:pointer}
+.button:disabled{opacity:.6;cursor:not-allowed}
+.secondary-button{background:transparent;border-color:var(--muted);color:var(--ink)}
 .form-field{display:block;width:100%;max-width:560px;padding:14px;margin-top:12px;border:1px solid var(--line);background:#fffdf9;font:13px Arial,sans-serif}
 footer{text-align:center;padding:35px 15px;font:10px Arial,sans-serif;letter-spacing:2px;color:#93836B}
-.empty-state{text-align:center;padding:55px 15px;color:var(--muted);line-height:2}
+.bank-card{background:#EAE2D5;padding:30px;margin-top:25px}
+.bank-card h2{font-size:27px;font-weight:normal;margin-bottom:20px}
+.bank-card h3{font-size:16px;font-weight:normal;margin-bottom:15px}
+.bank-detail{font:14px Arial,sans-serif;line-height:2.2}
+.bank-notice{font:11px/1.8 Arial,sans-serif;color:var(--muted);margin-top:22px}
+#bank-info{display:none}
+.scroll-buttons{position:fixed;left:18px;bottom:22px;display:flex;flex-direction:column;gap:5px;z-index:2000}
+.scroll-btn{width:43px;height:43px;padding:0;border:1px solid var(--accent);background:var(--bg);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
+.scroll-btn span{font:8px Arial,sans-serif;letter-spacing:1px}
+.scroll-btn svg{width:15px;height:15px}
 @media(max-width:700px){
  header{align-items:flex-start;flex-direction:column;padding:17px 5%;gap:14px}
  nav{width:100%;gap:17px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
  nav a{font-size:9px}
- .hero{min-height:460px}
  .section{padding:55px 5%}
- .category-grid,.product-grid{grid-template-columns:1fr}
- .category img{height:390px}
- .product img{height:360px}
- .cart-row,.order-card{align-items:flex-start;flex-direction:column}
+ .scroll-buttons{left:12px;bottom:15px}
 }
-
 html{scroll-behavior:smooth}
-.scroll-buttons{
- position:fixed;
- left:18px;
- bottom:22px;
- display:flex;
- flex-direction:column;
- gap:5px;
- z-index:2000;
-}
-.scroll-btn{
- width:43px;
- height:43px;
- min-width:43px;
- min-height:43px;
- padding:0;
- border:1px solid var(--accent);
- background:var(--bg);
- color:var(--ink);
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- cursor:pointer;
- transition:background .2s,color .2s;
-}
-.scroll-btn:hover{background:var(--accent);color:white}
-.scroll-btn span{font:8px Arial,sans-serif;letter-spacing:1px}
-.scroll-btn svg{width:15px;height:15px;flex-shrink:0}
-@media(max-width:700px){.scroll-buttons{left:12px;bottom:15px}}
 </style>
 </head>
+
 <body>
+
 <header>
 <a class="logo" href="index.html">UM</a>
 <nav>
@@ -114,18 +64,75 @@ html{scroll-behavior:smooth}
 </nav>
 </header>
 
-<section class="page-intro"><h1>ORDER</h1><p>YOUR ORDER INFORMATION</p></section>
-<section class="section" style="padding-top:15px;max-width:760px;margin:auto">
+<section class="page-intro">
+<h1>ORDER</h1>
+<p>YOUR ORDER INFORMATION</p>
+</section>
+
+<!-- 주문자 정보 입력 -->
+<section class="section" id="order-form-section"
+style="padding-top:15px;max-width:760px;margin:auto">
+
 <h2 style="font-weight:normal">주문자 정보</h2>
 <p class="muted">정확한 주문 및 배송을 위해 정보를 입력해 주세요.</p>
-<input class="form-field" id="customer-name" placeholder="이름" autocomplete="name">
-<input class="form-field" id="customer-phone" placeholder="연락처" autocomplete="tel">
-<input class="form-field" id="customer-address" placeholder="배송 주소" autocomplete="street-address">
-<div class="summary"><h3>결제 방법</h3><p class="muted">계좌이체</p><h2 id="order-total">0원</h2>
-<div class="actions"><button class="button" onclick="submitOrder()">PLACE ORDER</button><a class="secondary-button" href="bag.html" style="text-decoration:none">BACK TO BAG</a></div></div>
+
+<input class="form-field" id="customer-name"
+placeholder="이름" autocomplete="name">
+
+<input class="form-field" id="customer-phone"
+placeholder="연락처" autocomplete="tel">
+
+<input class="form-field" id="customer-address"
+placeholder="배송 주소" autocomplete="street-address">
+
+<div class="summary">
+<h3>결제 방법</h3>
+<p class="muted">토스뱅크 계좌이체</p>
+<h2 id="order-total">0원</h2>
+
+<div class="actions">
+<button class="button" onclick="submitOrder()">PLACE ORDER</button>
+<a class="secondary-button" href="bag.html"
+style="text-decoration:none">BACK TO BAG</a>
+</div>
+</div>
+</section>
+
+<!-- 주문 완료 후 표시되는 계좌 안내 -->
+<section class="section" id="bank-info"
+style="max-width:760px;margin:auto;padding-top:25px">
+
+<div class="bank-card">
+<p style="font:10px Arial,sans-serif;letter-spacing:3px">
+UM ORDER
+</p>
+
+<h2>ORDER COMPLETED</h2>
+<p class="muted">주문이 정상적으로 접수되었습니다.</p>
+
+<div class="summary">
+<h3>입금 계좌 안내</h3>
+
+<div class="bank-detail">
+<p><strong>은행명</strong> : 토스뱅크</p>
+<p><strong>계좌번호</strong> : <span id="bank-account">계좌번호를 입력해 주세요</span></p>
+<p><strong>예금주</strong> : <span id="bank-holder">예금주를 입력해 주세요</span></p>
+</div>
+
+<h2 id="bank-total">0원</h2>
+
+<p class="bank-notice">
+위 계좌로 주문 금액을 입금해 주세요.<br>
+입금 확인 후 주문이 확정됩니다.<br>
+주문 관련 문의는 UM_official_account로 연락해 주세요.
+</p>
+</div>
+</div>
+
 </section>
 
 <footer>© 2026 UM. ALL RIGHTS RESERVED.</footer>
+
 <div class="scroll-buttons">
 <button class="scroll-btn" onclick="scrollToTop()" aria-label="Go to top">
 <span>TOP</span>
@@ -133,6 +140,7 @@ html{scroll-behavior:smooth}
 <path d="M12 19V5M5 12l7-7 7 7"/>
 </svg>
 </button>
+
 <button class="scroll-btn" onclick="scrollToBottom()" aria-label="Go to bottom">
 <span>BOTTOM</span>
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -142,14 +150,17 @@ html{scroll-behavior:smooth}
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
- 
-<script>
 
+<script>
 const CART_KEY = 'um-cart';
 
 const EMAILJS_SERVICE_ID = 'service_rie81t9';
 const EMAILJS_TEMPLATE_ID = 'template_dngh55i';
 const EMAILJS_PUBLIC_KEY = 'zYr7oVQexK9F6A_FP';
+
+// 아래 두 값을 실제 계좌 정보로 수정하세요.
+const BANK_ACCOUNT = '1908-5496-5583';
+const BANK_HOLDER = '엄준서';
 
 emailjs.init({
   publicKey: EMAILJS_PUBLIC_KEY
@@ -178,14 +189,12 @@ function updateCartCount() {
 }
 
 function renderOrderTotal() {
-  const el = document.getElementById('order-total');
-  if (!el) return;
-
   const total = readCart().reduce(
     (sum, item) => sum + item.price * item.quantity, 0
   );
 
-  el.textContent = total.toLocaleString('ko-KR') + '원';
+  document.getElementById('order-total').textContent =
+    total.toLocaleString('ko-KR') + '원';
 }
 
 async function submitOrder() {
@@ -205,7 +214,7 @@ async function submitOrder() {
     return;
   }
 
-  const button = document.querySelector('.summary .button');
+  const button = document.querySelector('#order-form-section .button');
 
   if (button.disabled) return;
 
@@ -233,20 +242,20 @@ async function submitOrder() {
     address: address,
     product_name: productName,
     quantity: totalQuantity,
-    payment_method: '계좌이체',
+    payment_method: '토스뱅크 계좌이체',
     order_date: orderDate,
     order_total: total.toLocaleString('ko-KR') + '원'
   };
 
   try {
-    // 1. 이메일 전송
+    // 1. 주문 알림 이메일 전송
     await emailjs.send(
       EMAILJS_SERVICE_ID,
       EMAILJS_TEMPLATE_ID,
       templateParams
     );
 
-    // 2. 이메일 전송 성공 후 주문 저장
+    // 2. 주문 내역 저장
     const orders = JSON.parse(
       localStorage.getItem('um-orders') || '[]'
     );
@@ -254,7 +263,11 @@ async function submitOrder() {
     orders.push({
       items: cart.map(item => ({ ...item })),
       total: total,
-      date: orderDate
+      date: orderDate,
+      customerName: name,
+      customerPhone: phone,
+      customerAddress: address,
+      status: '입금 대기'
     });
 
     localStorage.setItem('um-orders', JSON.stringify(orders));
@@ -262,25 +275,30 @@ async function submitOrder() {
     // 3. 장바구니 비우기
     saveCart([]);
 
-    alert(
-      '주문이 접수되었습니다!\n' +
-      'UM 주문 알림 이메일이 전송되었습니다.'
-    );
+    // 4. 계좌 정보 표시
+    document.getElementById('bank-account').textContent = BANK_ACCOUNT;
+    document.getElementById('bank-holder').textContent = BANK_HOLDER;
+    document.getElementById('bank-total').textContent =
+      total.toLocaleString('ko-KR') + '원';
 
-    location.href = 'orders.html';
+    // 5. 주문 입력 화면 숨기고 계좌 안내 표시
+    document.getElementById('order-form-section').style.display = 'none';
+    document.getElementById('bank-info').style.display = 'block';
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 
   } catch (error) {
     console.error('EmailJS Error:', error);
 
     alert(
       '이메일 전송에 실패했습니다.\n' +
-      '주문은 접수되지 않았습니다.\n' +
+      '주문이 접수되지 않았습니다.\n' +
       '잠시 후 다시 시도해 주세요.'
     );
 
   } finally {
     button.disabled = false;
-    button.textContent = 'PLACE TEST ORDER';
+    button.textContent = 'PLACE ORDER';
   }
 }
 
