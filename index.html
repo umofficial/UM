@@ -47,35 +47,63 @@
     }
 
     .hero {
-      min-height: 570px;
-      background:
+    min-height: 650px;
+    background:
         linear-gradient(
-          rgba(30,25,20,0.22),
-          rgba(30,25,20,0.22)
+            rgba(35, 29, 22, 0.25),
+            rgba(35, 29, 22, 0.25)
         ),
-        url("https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600")
-        center/cover;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      text-align: center;
-      padding: 30px;
-    }
+        url("https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1800")
+        center 40% / cover;
 
-    .hero h1 {
-      font-size: clamp(32px, 7vw, 65px);
-      font-weight: normal;
-      letter-spacing: 5px;
-    }
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 
-    .hero p {
-      margin-top: 20px;
-      font-family: Arial, sans-serif;
-      font-size: 11px;
-      letter-spacing: 4px;
-    }
+    color: #FFFFFF;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.hero-label {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 28px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 78px);
+    font-weight: normal;
+    letter-spacing: 3px;
+    line-height: 1.15;
+}
+
+.hero-description {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-top: 25px;
+}
+
+.hero-button {
+    display: inline-block;
+    margin-top: 38px;
+    padding: 15px 32px;
+    border: 1px solid #FFFFFF;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.hero-button:hover {
+    background: #FFFFFF;
+    color: #514638;
+}
 
     .collection {
       padding: 85px 7%;
@@ -217,9 +245,18 @@
   </header>
 
   <section class="hero">
-    <h1>TIMELESS, YET DISTINCT.</h1>
-    <p>DISCOVER YOUR OWN STYLE</p>
-  </section>
+    <p class="hero-label">UM — THE ART OF EVERYDAY</p>
+
+    <h1>BEYOND<br>THE ORDINARY.</h1>
+
+    <p class="hero-description">
+        TIMELESS STYLE, REDEFINED.
+    </p>
+
+    <a href="#classic-products" class="hero-button">
+        EXPLORE COLLECTION
+    </a>
+</section>
 
   <section class="collection">
     <h2>OUR COLLECTION</h2>
